@@ -1,0 +1,28 @@
+{
+  "name": "openclaw-memory-hooks",
+  "version": "0.1.0",
+  "description": "Automatic memory recall and capture hooks for OpenClaw agents",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "openclaw": {
+    "extensions": ["dist/index.js"]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openclaw": "latest",
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.0"
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "openclaw-memory-hooks",
+  "name": "OpenClaw Memory Hooks",
+  "version": "0.1.0",
+  "description": "Automatic memory recall and capture hooks for OpenClaw agents",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "recall": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean", "default": true },
+          "maxResults": { "type": "number", "default": 3 },
+          "maxCharsPerResult": { "type": "number", "default": 200 },
+          "timeoutMs": { "type": "number", "default": 2000 },
+          "minQueryLength": { "type": "number", "default": 5 },
+          "minScore": { "type": "number", "default": 0.3 },
+          "skipPatterns": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": ["看看猫", "看猫", "/reset", "/status", "/new", "/model"]
+          }
+        }
+      },
+      "capture": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean", "default": true },
+          "mode": {
+            "type": "string",
+            "enum": ["rules", "llm", "hybrid"],
+            "default": "hybrid"
+          },
+          "llmModel": { "type": "string", "default": "newapi-anthropic/claude-haiku-4-5" },
+          "maxPerTurn": { "type": "number", "default": 3 },
+          "skipSessionPatterns": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": [":cron:", ":subagent:"]
+          }
+        }
+      }
+    }
+  }
+}
